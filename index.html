@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>gathered.tools</title>
+    <!--<meta name="description" content="gathered.tools is a big collection of tools for designers and creative minds. With its tag search, you can efficiently search the specific tools you want.">-->
+    <meta name="description" content="Explore gathered.tools, a curated collection of free design tools and creative resources. Use our powerful tag-based search to find exactly what you need to streamline your workflow and spark inspiration.">
+    <meta property="og:image" content="https://gathered.tools/data/fallback.jpg">
+
 
 
     <link rel="icon" type="image/x-icon" href="icon.png">
@@ -58,11 +62,14 @@
 
     <header>
         <img src="data/logo.svg" alt="gathered.tools logo" class="logo">
-        <a onclick="toggleModal(true)"><img src="data/settings.svg" class="icon-buttons"></a>
+        <div class="header-icons">
+            <a href="/community/"><button>community</button></a>
+            <a onclick="toggleModal(true)" title="Settings" aria-label="Settings"><img src="data/settings.svg" class="icon-buttons" alt=""></a>
+        </div>
     </header>
 
     <div id="search-container">
-        <input id="tag-search" type="text" placeholder="Search tags..." autocomplete="off">
+        <input id="tag-search" type="text" placeholder="Search tags or tools..." autocomplete="off">
         <div id="tag-suggestions" class="tag-suggestions" role="listbox"></div>
     </div>
 
@@ -84,7 +91,7 @@
             </div>
 
             <h3>Active Feeds</h3>
-            <p>Removed default feed?  <a href="/?addfeed=https://gathered.tools/data/v2.json"><i>Add it back</i></a></p><br>
+            <p>Removed default feed?  <a href="/?addfeed=/data/v2.json"><i>Add it back</i></a></p><br>
             <div id="feeds-list">
             </div>
 
@@ -114,7 +121,7 @@
                         <h3>Version</h3>
                         <p>Visit the <a href="https://nickfigner.com/changelog/#gatheredtools" target="_blank">change
                                 log</a>.</p>
-                        <p>gathered.tools version 2.0.2<br>Build time: <span id="build-time"></span></p>
+                        <p>gathered.tools version 2.0.3<br>Build time: <span id="build-time"></span></p>
 
 
 
@@ -138,23 +145,37 @@
     <div id="add-feed-confirmation" class="modal-overlay">
         <div class="modal-content add-feed-confirmation-content">
             <div class="modal-header">
-                <h2>Add Feed</h2>
-                <a class="close-popup-btn" onclick="closeAddFeedConfirmation()"><img src="data/close.svg" class="icon-buttons"></a>
+                <h2>Confirm Add Feed</h2>
+                <a onclick="closeAddFeedConfirmation()"><img src="data/close.svg" class="icon-buttons"></a>
             </div>
-            <div class="feed-confirmation-body">
-                <img id="confirm-feed-icon" src="data/fallback.jpg" alt="Feed icon" class="feed-confirmation-icon"
-                    onerror="this.src='data/fallback.jpg'">
-                <div class="feed-confirmation-details">
-                    <div class="feed-confirmation-name" id="confirm-feed-name">Feed Name</div>
-                    <div class="feed-confirmation-author">by <a id="confirm-feed-author" href="#"
-                            target="_blank">Author</a></div>
-                    <div class="feed-confirmation-url"><a id="confirm-feed-url" href="#" target="_blank"></a></div>
-                    <div class="feed-confirmation-version" id="confirm-feed-version"></div>
+            
+            <div id="confirm-feed-banner-container" class="feed-confirmation-banner-container">
+                <!--<div class="feed-confirmation-banner-gradient"></div>-->
+                <img id="confirm-feed-banner" src="" alt="Feed banner" class="feed-confirmation-banner"
+                    onerror="this.parentElement.style.display='none'">
+                
+            </div>
+
+
+
+            <div class="feed-confirmation-content-wrapper">
+                <div class="feed-confirmation-body">
+                    <img id="confirm-feed-icon" src="data/fallback.jpg" alt="Feed icon" class="feed-confirmation-icon"
+                        onerror="this.src='data/fallback.jpg'">
+                    <div class="feed-confirmation-details">
+                        <div class="feed-confirmation-name" id="confirm-feed-name">Feed Name</div>
+                        <div class="feed-confirmation-author">by <a id="confirm-feed-author" href="#"
+                                target="_blank">Author</a></div>
+                        <div class="feed-confirmation-description" id="confirm-feed-description"></div>
+                        <div class="feed-confirmation-learn-more">
+                            <a id="confirm-feed-info-link" href="#" target="_blank">Learn more</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="modal-actions">
-                <button class="open-btn" class="secondary" onclick="closeAddFeedConfirmation()">Cancel</button>
-                <button class="open-btn primary-btn" onclick="confirmAddFeed()">Add Feed</button>
+                <div class="modal-actions">
+                    <button class="open-btn secondary" onclick="closeAddFeedConfirmation()">Cancel</button>
+                    <button class="open-btn primary-btn" onclick="confirmAddFeed()">Add Feed</button>
+                </div>
             </div>
         </div>
     </div>

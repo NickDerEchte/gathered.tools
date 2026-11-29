@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gathered.tools</title>
+
+
+    <link rel="icon" type="image/x-icon" href="/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+        rel="stylesheet">
+
+
+    <link rel="stylesheet" href="/styles.css">
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const activeFeedUrls = JSON.parse(localStorage.getItem('gathered_feeds_v2')) || ['/data/v2.json', '/data/service.json'];
+            // Compare by path so "/data/x.json" and "https://gathered.tools/data/x.json" count as the same feed
+            const feedKey = url => {
+                try {
+                    const u = new URL(url, window.location.origin);
+                    return u.hostname === 'gathered.tools' || u.origin === window.location.origin ? u.pathname : u.href;
+                } catch (e) { return url; }
+            };
+            const activeFeedKeys = activeFeedUrls.map(feedKey);
+
+            // Find all buttons that add feeds
+            const addFeedButtons = document.querySelectorAll('a[href*="addfeed="] button.blur-btn');
+            
+            addFeedButtons.forEach(button => {
+                const link = button.closest('a');
+                const href = link.getAttribute('href');
+                const urlParams = new URLSearchParams(href.split('?')[1]);
+                const feedUrl = urlParams.get('addfeed');
+                
+                if (feedUrl && activeFeedKeys.includes(feedKey(feedUrl))) {
+                    button.textContent = 'Already Added';
+                    button.style.opacity = '0.6';
+                    button.style.cursor = 'not-allowed';
+                    link.style.pointerEvents = 'none';
+                }
+            });
+        });
+    </script>
+</head>
+
+<body>
+
+
+
+
+
+    <header>
+        <div class="header-button-logo">
+            <a href="/"><button>back</button></a>
+            <img src="/data/logo.svg" alt="gathered.tools logo" class="logo"></div>
+        
+        <!--<a onclick="toggleModal(true)"><img src="/data/settings.svg" class="icon-buttons"></a>-->
+        <a href="https://forms.gle/y5YZsGrcsmfYD4J4A"><button>Submit a tool</button></a>
+    </header>
+<!-- FEEDS PROMO -->
+    <h1>Featured Community Feeds</h1><br>
+
+    <section class="community-card-grid">
+        <article class="tool-card community-promo">
+            <div class="centered-content">
+                <h1>Removed the default feed? No worries!</h1>
+                <p>Add the standard feed back with one click.</p>
+                <a href="/?addfeed=/data/v2.json"><button class="blur-btn">Add Feed</button></a>
+            </div>
+        </article>
+
+        <article class="tool-card community-promo">
+            <div class="centered-content">
+                <h1>Tools for the Y2K era</h1>
+                <p>A collection of tools and resources to help you create your retro site.</p>
+                <a href="/?addfeed=/data/community/y2k.json"><button class="blur-btn">Add Feed</button></a>
+            </div>
+        </article>
+    </section>
+
+
+
+<!-- ALL FEEDS -->
+    <h1>All Community Feeds</h1><br>
+
+    <section class="smaller-cards-grid">
+
+        <article class="tool-card small-card">
+            <div class="card-container">
+                <img src="/community/img/gathered-tools.jpg" alt="Background" class="rect-bg">
+                <div class="circle-wrapper">
+                    <img src="/icon.png" alt="Icon" class="circle-img">
+                </div>
+            </div>
+            <div class="small-card-content">
+                <h3>gathred.tools default</h3>
+                <p class="author"><a href="https://nickfigner.com">gathered.tools</a></p>
+                <p class="description">The default feed for gathered.tools. Continuously updated with the latest tools and resources.</p>
+                <a href="/?addfeed=/data/v2.json"><button class="blur-btn">Add Feed</button></a>
+            </div>
+        </article>
+
+        <article class="tool-card small-card">
+            <div class="card-container">
+                <img src="/community/img/y2k_banner.jpg" alt="Background" class="rect-bg">
+                <div class="circle-wrapper">
+                    <img src="/community/img/y2k_icon.jpg" alt="Icon" class="circle-img">
+                </div>
+            </div>
+            <div class="small-card-content">
+                <h3>Y2K</h3>
+                <p class="author"><a href="https://nickfigner.com">Nick Figner</a></p>
+                <p class="description">Tools and resources for creating Y2K-style websites and media.</p>
+                <a href="/?addfeed=/data/community/y2k.json"><button class="blur-btn">Add Feed</button></a>
+            </div>
+        </article>
+
+        <article class="tool-card small-card">
+            <div class="card-container">
+                <img src="/community/img/color_banner.jpg" alt="Background" class="rect-bg">
+                <div class="circle-wrapper">
+                    <img src="/community/img/color_icon.jpg" alt="Icon" class="circle-img">
+                </div>
+            </div>
+            <div class="small-card-content">
+                <h3>Color Essentials</h3>
+                <p class="author"><a href="https://nickfigner.com">Nick Figner</a></p>
+                <p class="description">Palette generators, UI color scales, contrast checkers, pickers and gradients.</p>
+                <a href="/?addfeed=/data/community/color.json"><button class="blur-btn">Add Feed</button></a>
+            </div>
+        </article>
+
+
+
+
+    </section>
+
+<!-- SUBMIT PROMO -->
+        <article class="tool-card community-promo submit-promo">
+            <div class="centered-content">
+                <h1>Want to be featured here?</h1>
+                <p>Submit your feed and help us build a better community!</p>
+                <a href="https://forms.gle/y5YZsGrcsmfYD4J4A"><button class="blur-btn">Submit Feed</button></a>
+            </div>
+        </article>
+
+
+
+</body>
+<footer>
+    <p>(c) 2026 <a href="https://nickfigner.com/">Nick Figner</a>. All rights reserved.</p>
+</footer>
+
+</html>

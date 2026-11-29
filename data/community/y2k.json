@@ -1,0 +1,403 @@
+{
+    "feed-name": "Y2K",
+    "feed-icon": "/community/img/y2k_icon.jpg",
+    "feed-author": "Nick Figner",
+    "feed-author-src": "https://nickfigner.com/",
+    "updated": "2026-05-18",
+    "feed-description": "Tools and resources for creating Y2K-style websites and media: retro UI kits, GIFs, buttons, text effects and old-web inspiration.",
+    "feed-banner": "/community/img/y2k_banner.jpg",
+    "feed-info-link": "https://gathered.tools/community",
+    "tooldata-version": "v2.1",
+    "tools": [
+        {
+            "id": "neocities",
+            "name": "Neocities",
+            "url": "https://neocities.org",
+            "description": "Free web hosting for handmade personal sites, the spiritual successor to GeoCities.",
+            "image": "/data/img/community/y2k/neocities.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "web-design",
+                "hosting",
+                "community",
+                "retro",
+                "free"
+            ]
+        },
+        {
+            "id": "sadgrl",
+            "name": "Sadgrl.online",
+            "url": "https://sadgrl.online/resources/",
+            "description": "Guides, code snippets and resources for building your own personal website.",
+            "image": "/data/img/community/y2k/sadgrl.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "web-design",
+                "resources",
+                "guides",
+                "code",
+                "retro"
+            ]
+        },
+        {
+            "id": "98css",
+            "name": "98.css",
+            "url": "https://jdan.github.io/98.css/",
+            "description": "A CSS library for building interfaces that look like Windows 98.",
+            "image": "/data/img/community/y2k/98css.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "web-design",
+                "ui/ux",
+                "css",
+                "library",
+                "open-source",
+                "retro"
+            ]
+        },
+        {
+            "id": "xpcss",
+            "name": "XP.css",
+            "url": "https://botoxparty.github.io/XP.css/",
+            "description": "A CSS framework for building faithful recreations of Windows XP interfaces.",
+            "image": "/data/img/community/y2k/xpcss.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "web-design",
+                "ui/ux",
+                "css",
+                "library",
+                "open-source",
+                "retro"
+            ]
+        },
+        {
+            "id": "7css",
+            "name": "7.css",
+            "url": "https://khang-nd.github.io/7.css/",
+            "description": "A CSS library for building interfaces that look like Windows 7 and its Aero glass.",
+            "image": "/data/img/community/y2k/7css.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "web-design",
+                "ui/ux",
+                "css",
+                "library",
+                "open-source",
+                "frutiger aero"
+            ]
+        },
+        {
+            "id": "react95",
+            "name": "React95",
+            "url": "https://react95.io",
+            "description": "A React component library with a Windows 95 look and feel.",
+            "image": "/data/img/community/y2k/react95.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "web-design",
+                "ui/ux",
+                "react",
+                "library",
+                "open-source",
+                "retro"
+            ]
+        },
+        {
+            "id": "gifcities",
+            "name": "GifCities",
+            "url": "https://gifcities.org",
+            "description": "Search millions of animated GIFs rescued from GeoCities by the Internet Archive.",
+            "image": "/data/img/community/y2k/gifcities.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "assets",
+                "gifs",
+                "library",
+                "search",
+                "retro"
+            ]
+        },
+        {
+            "id": "blinkies-cafe",
+            "name": "Blinkies.cafe",
+            "url": "https://blinkies.cafe",
+            "description": "Make your own animated blinkies and browse a huge collection of ready-made ones.",
+            "image": "/data/img/community/y2k/blinkies-cafe.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "assets",
+                "gifs",
+                "generator",
+                "badges",
+                "retro"
+            ]
+        },
+        {
+            "id": "hellnet-8831",
+            "name": "The 88x31 Archive",
+            "url": "https://hellnet.work/8831/",
+            "description": "Thousands of classic 88x31 web buttons collected from the old web.",
+            "image": "/data/img/community/y2k/hellnet-8831.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "assets",
+                "badges",
+                "library",
+                "retro"
+            ]
+        },
+        {
+            "id": "cooltext",
+            "name": "Cool Text",
+            "url": "https://cooltext.com",
+            "description": "Free logo and text graphics generator with chrome, glossy and flaming styles.",
+            "image": "/data/img/community/y2k/cooltext.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "typography",
+                "generator",
+                "logos",
+                "text effects",
+                "retro"
+            ]
+        },
+        {
+            "id": "textstudio",
+            "name": "TextStudio",
+            "url": "https://www.textstudio.com",
+            "description": "Create chrome, glitter, neon and 3D text effects right in your browser.",
+            "image": "/data/img/community/y2k/textstudio.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "typography",
+                "generator",
+                "text effects",
+                "3d"
+            ]
+        },
+        {
+            "id": "win98icons",
+            "name": "Windows 98 Icons",
+            "url": "https://win98icons.alexmeub.com",
+            "description": "Browse and download the complete set of classic Windows 98 icons.",
+            "image": "/data/img/community/y2k/win98icons.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "assets",
+                "icons",
+                "library",
+                "retro"
+            ]
+        },
+        {
+            "id": "gifypet",
+            "name": "GifyPet",
+            "url": "https://gifypet.neocities.org",
+            "description": "Adopt a pixel virtual pet and embed it on your personal website.",
+            "image": "/data/img/community/y2k/gifypet.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "web-design",
+                "widgets",
+                "pixel",
+                "retro"
+            ]
+        },
+        {
+            "id": "jspaint",
+            "name": "JS Paint",
+            "url": "https://jspaint.app",
+            "description": "A faithful web-based remake of MS Paint, with some extra features.",
+            "image": "/data/img/community/y2k/jspaint.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "art",
+                "pixel",
+                "drawing",
+                "program",
+                "open-source",
+                "retro"
+            ]
+        },
+        {
+            "id": "jskidpix",
+            "name": "JS Kid Pix",
+            "url": "https://kidpix.app",
+            "description": "The classic 90s Kid Pix drawing program, rebuilt for the browser.",
+            "image": "/data/img/community/y2k/jskidpix.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "art",
+                "drawing",
+                "program",
+                "retro"
+            ]
+        },
+        {
+            "id": "webamp",
+            "name": "Webamp",
+            "url": "https://webamp.org",
+            "description": "A pixel-perfect reimplementation of Winamp 2.9 that runs in the browser.",
+            "image": "/data/img/community/y2k/webamp.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "music",
+                "program",
+                "open-source",
+                "retro"
+            ]
+        },
+        {
+            "id": "winamp-skin-museum",
+            "name": "Winamp Skin Museum",
+            "url": "https://skins.webamp.org",
+            "description": "An infinite, searchable archive of over 80,000 classic Winamp skins.",
+            "image": "/data/img/community/y2k/winamp-skin-museum.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "library",
+                "music",
+                "ui/ux",
+                "retro"
+            ]
+        },
+        {
+            "id": "cari",
+            "name": "CARI",
+            "url": "https://cari.institute",
+            "description": "The Consumer Aesthetics Research Institute catalogs Y2K and other design eras.",
+            "image": "/data/img/community/y2k/cari.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "research",
+                "library",
+                "y2k"
+            ]
+        },
+        {
+            "id": "frutiger-aero-archive",
+            "name": "Frutiger Aero Archive",
+            "url": "https://frutigeraeroarchive.org",
+            "description": "A deep archive dedicated to the glossy, bubbly Frutiger Aero aesthetic.",
+            "image": "/data/img/community/y2k/frutiger-aero-archive.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "library",
+                "frutiger aero",
+                "y2k"
+            ]
+        },
+        {
+            "id": "web-design-museum",
+            "name": "Web Design Museum",
+            "url": "https://www.webdesignmuseum.org",
+            "description": "Thousands of screenshots of websites, apps and software from 1991 to 2006.",
+            "image": "/data/img/community/y2k/web-design-museum.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "web-design",
+                "library",
+                "curated"
+            ]
+        },
+        {
+            "id": "restorativland",
+            "name": "The GeoCities Gallery",
+            "url": "https://geocities.restorativland.org",
+            "description": "A browsable gallery of rescued GeoCities neighborhoods and personal pages.",
+            "image": "/data/img/community/y2k/restorativland.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "web-design",
+                "archive",
+                "retro"
+            ]
+        },
+        {
+            "id": "camerons-world",
+            "name": "Cameron's World",
+            "url": "https://cameronsworld.net",
+            "description": "A web collage of GeoCities text and images, archived from 1996 to 2009.",
+            "image": "/data/img/community/y2k/camerons-world.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "art",
+                "web-design",
+                "retro"
+            ]
+        },
+        {
+            "id": "spacejam-1996",
+            "name": "Space Jam (1996)",
+            "url": "https://www.spacejam.com/1996/",
+            "description": "The original 1996 Space Jam website, still online exactly as it was.",
+            "image": "/data/img/community/y2k/spacejam-1996.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "web-design",
+                "retro"
+            ]
+        },
+        {
+            "id": "theoldnet",
+            "name": "TheOldNet",
+            "url": "https://theoldnet.com",
+            "description": "Browse archived websites from any year as if you were back in the 90s.",
+            "image": "/data/img/community/y2k/theoldnet.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "archive",
+                "browser",
+                "retro"
+            ]
+        },
+        {
+            "id": "oldweb-today",
+            "name": "oldweb.today",
+            "url": "https://oldweb.today",
+            "description": "Visit archived web pages through emulated vintage browsers like Netscape.",
+            "image": "/data/img/community/y2k/oldweb-today.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "inspiration",
+                "archive",
+                "browser",
+                "retro"
+            ]
+        }
+    ]
+}

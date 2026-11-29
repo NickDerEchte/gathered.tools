@@ -1,0 +1,378 @@
+{
+    "feed-name": "Color Essentials",
+    "feed-icon": "/community/img/color_icon.jpg",
+    "feed-author": "Nick Figner",
+    "feed-author-src": "https://nickfigner.com/",
+    "updated": "2026-05-21",
+    "feed-description": "Everything for working with color: palette generators, UI color scales, contrast and accessibility checkers, pickers and gradients.",
+    "feed-banner": "/community/img/color_banner.jpg",
+    "feed-info-link": "https://gathered.tools/community",
+    "tooldata-version": "v2.1",
+    "tools": [
+        {
+            "id": "huemint",
+            "name": "Huemint",
+            "url": "https://huemint.com",
+            "description": "Generate unique color palettes with machine learning for brands, websites and graphics.",
+            "image": "/data/img/community/color/huemint.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "generator",
+                "branding",
+                "design"
+            ]
+        },
+        {
+            "id": "khroma",
+            "name": "Khroma",
+            "url": "https://www.khroma.co",
+            "description": "Train an AI on the colors you like and get endless palettes made for your taste.",
+            "image": "/data/img/community/color/khroma.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "generator",
+                "inspiration",
+                "design"
+            ]
+        },
+        {
+            "id": "colorhunt",
+            "name": "Color Hunt",
+            "url": "https://colorhunt.co",
+            "description": "A free, open collection of thousands of hand-picked color palettes.",
+            "image": "/data/img/community/color/colorhunt.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "inspiration",
+                "library",
+                "curated"
+            ]
+        },
+        {
+            "id": "colormind",
+            "name": "Colormind",
+            "url": "https://colormind.io",
+            "description": "Deep-learning palette generator that learns color styles from photos, film and art.",
+            "image": "/data/img/community/color/colormind.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "generator",
+                "design"
+            ]
+        },
+        {
+            "id": "mycolor-space",
+            "name": "ColorSpace",
+            "url": "https://mycolor.space",
+            "description": "Enter one color and get a whole set of matching palettes and gradients.",
+            "image": "/data/img/community/color/mycolor-space.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "generator",
+                "gradients"
+            ]
+        },
+        {
+            "id": "adobe-color",
+            "name": "Adobe Color",
+            "url": "https://color.adobe.com",
+            "description": "Build palettes with color harmony rules, extract themes from images and explore trends.",
+            "image": "/data/img/community/color/adobe-color.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "color wheel",
+                "inspiration",
+                "design"
+            ]
+        },
+        {
+            "id": "happy-hues",
+            "name": "Happy Hues",
+            "url": "https://www.happyhues.co",
+            "description": "Curated color palettes shown in context on a real website layout.",
+            "image": "/data/img/community/color/happy-hues.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "inspiration",
+                "web-design",
+                "ui/ux"
+            ]
+        },
+        {
+            "id": "realtime-colors",
+            "name": "Realtime Colors",
+            "url": "https://www.realtimecolors.com",
+            "description": "Preview your color and font choices on a real site before you commit to them.",
+            "image": "/data/img/community/color/realtime-colors.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "web-design",
+                "ui/ux",
+                "typography"
+            ]
+        },
+        {
+            "id": "colors-and-fonts",
+            "name": "Colors & Fonts",
+            "url": "https://www.colorsandfonts.com",
+            "description": "Shades, palettes, color themes and font pairings in one free resource.",
+            "image": "/data/img/community/color/colors-and-fonts.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "typography",
+                "web-design",
+                "resources"
+            ]
+        },
+        {
+            "id": "lospec-palettes",
+            "name": "Lospec Palette List",
+            "url": "https://lospec.com/palette-list",
+            "description": "A huge database of limited color palettes for pixel art and retro graphics.",
+            "image": "/data/img/community/color/lospec-palettes.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "pixel",
+                "library",
+                "retro"
+            ]
+        },
+        {
+            "id": "pigment",
+            "name": "Pigment",
+            "url": "https://pigment.shapefactory.co",
+            "description": "Generate playful color pairs with adjustable pigment and lighting.",
+            "image": "/data/img/community/color/pigment.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "generator",
+                "inspiration"
+            ]
+        },
+        {
+            "id": "uicolors",
+            "name": "UI Colors",
+            "url": "https://uicolors.app",
+            "description": "Generate a full Tailwind-ready color scale from a single hex value.",
+            "image": "/data/img/community/color/uicolors.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "color scales",
+                "generator",
+                "ui/ux",
+                "web-design",
+                "css"
+            ]
+        },
+        {
+            "id": "radix-colors",
+            "name": "Radix Colors",
+            "url": "https://www.radix-ui.com/colors",
+            "description": "An open-source, accessible color system with light and dark scales for UI.",
+            "image": "/data/img/community/color/radix-colors.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "color scales",
+                "design systems",
+                "ui/ux",
+                "open-source"
+            ]
+        },
+        {
+            "id": "colorbox",
+            "name": "ColorBox",
+            "url": "https://www.colorbox.io",
+            "description": "Build algorithmic color scales by tuning hue, saturation and luminosity curves.",
+            "image": "/data/img/community/color/colorbox.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "color scales",
+                "generator",
+                "design systems",
+                "ui/ux"
+            ]
+        },
+        {
+            "id": "leonardo",
+            "name": "Leonardo",
+            "url": "https://leonardocolor.io",
+            "description": "Adobe's open-source tool for accessible, contrast-based color themes and scales.",
+            "image": "/data/img/community/color/leonardo.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "color scales",
+                "accessibility",
+                "design systems",
+                "open-source"
+            ]
+        },
+        {
+            "id": "accessible-color-generator",
+            "name": "Accessible Color Generator",
+            "url": "https://www.learnui.design/tools/accessible-color-generator.html",
+            "description": "Find the closest accessible version of your brand color for any background.",
+            "image": "/data/img/community/color/accessible-color-generator.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "accessibility",
+                "contrast",
+                "ui/ux",
+                "web-design"
+            ]
+        },
+        {
+            "id": "data-color-picker",
+            "name": "Data Color Picker",
+            "url": "https://www.learnui.design/tools/data-color-picker.html",
+            "description": "Create evenly spaced palettes for charts, graphs and data visualization.",
+            "image": "/data/img/community/color/data-color-picker.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "palettes",
+                "data viz",
+                "generator",
+                "ui/ux"
+            ]
+        },
+        {
+            "id": "webaim-contrast",
+            "name": "WebAIM Contrast Checker",
+            "url": "https://webaim.org/resources/contrastchecker/",
+            "description": "Check any text and background color pair against WCAG contrast requirements.",
+            "image": "/data/img/community/color/webaim-contrast.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "accessibility",
+                "contrast",
+                "web-design"
+            ]
+        },
+        {
+            "id": "apca-contrast",
+            "name": "APCA Contrast Calculator",
+            "url": "https://apcacontrast.com",
+            "description": "Measure readability with APCA, the contrast method proposed for WCAG 3.",
+            "image": "/data/img/community/color/apca-contrast.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "accessibility",
+                "contrast",
+                "typography",
+                "web-design"
+            ]
+        },
+        {
+            "id": "randoma11y",
+            "name": "Randoma11y",
+            "url": "https://randoma11y.com",
+            "description": "Discover random color pairs that are guaranteed to pass accessibility contrast.",
+            "image": "/data/img/community/color/randoma11y.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "accessibility",
+                "contrast",
+                "inspiration",
+                "palettes"
+            ]
+        },
+        {
+            "id": "oklch",
+            "name": "OKLCH Color Picker",
+            "url": "https://oklch.com",
+            "description": "Pick colors in the perceptual OKLCH space and convert them to CSS.",
+            "image": "/data/img/community/color/oklch.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "color picker",
+                "css",
+                "web-design",
+                "ui/ux"
+            ]
+        },
+        {
+            "id": "cssgradient",
+            "name": "CSS Gradient",
+            "url": "https://cssgradient.io",
+            "description": "Create linear and radial CSS gradients visually and copy the code.",
+            "image": "/data/img/community/color/cssgradient.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "gradients",
+                "css",
+                "generator",
+                "web-design"
+            ]
+        },
+        {
+            "id": "meshgradient",
+            "name": "Mesh Gradient",
+            "url": "https://meshgradient.in",
+            "description": "Generate beautiful mesh gradients for backgrounds and export them as images or CSS.",
+            "image": "/data/img/community/color/meshgradient.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": [
+                "color",
+                "gradients",
+                "backgrounds",
+                "generator",
+                "design"
+            ]
+        }
+    ]
+}

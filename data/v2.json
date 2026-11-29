@@ -4,7 +4,10 @@
     "feed-author": "Nick Figner",
     "feed-author-src": "https://nickfigner.com/",
     "updated": "2026-03-08",
-    "tooldata-version": "v2",
+    "feed-description": "The default feed for gathered.tools. Continuously updated with the latest tools and resources.",
+    "feed-banner": "/community/img/gathered-tools.jpg",
+    "feed-info-link": "https://gathered.tools/docs",
+    "tooldata-version": "v2.1",
     "tools": [{
             "id": "endlesstools",
             "name": "Endless Tools",
@@ -14,6 +17,16 @@
             "pricing": "paid",
             "highlight": false,
             "tags": ["3d", "website", "design", "photo", "resources"]
+        },
+        {
+            "id": "pixelarthive",
+            "name": "PixelArtHive",
+            "url": "https://pixelarthive.com/",
+            "description": "Turn any image into pixel art with an exact size, a grid and a color limit.",
+            "image": "/data/img/pixelarthive.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": ["art", "pixel", "photo", "design", "retro", "filters & effects"]
         },
         {
             "id": "antlii",
@@ -54,6 +67,56 @@
             "pricing": "free",
             "highlight": false,
             "tags": ["art", "dither", "web-design", "photo", "design", "filters & effects"]
+        },
+        {
+            "id": "gradientool",
+            "name": "GRADIENTOOL",
+            "url": "https://gradientool.com/",
+            "description": "Create stunning gradients for your designs.",
+            "image": "/data/img/gradientool.png",
+            "pricing": "free",
+            "highlight": false,
+            "tags": ["design", "gradients", "web-design", "photo", "filters & effects"]
+        },
+        {
+            "id": "unsplash",
+            "name": "Unsplash",
+            "url": "https://unsplash.com/",
+            "description": "Free high-resolution photos, 3d renders & illustrations you can use anywhere.",
+            "image": "/data/img/unsplash.png",
+            "pricing": "free",
+            "highlight": false,
+            "tags": ["design", "photo", "3d", "illustrations", "stock", "library", "resources", "assets"]
+        },
+        {
+            "id": "mkclip",
+            "name": "MKClip",
+            "url": "https://mkclip.com",
+            "description": "Turn screenshots and UI designs into showcase videos with motion templates.",
+            "image": "/data/img/mkclip.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": ["video", "mockups", "templates", "ui/ux", "design", "portfolio"]
+        },
+        {
+            "id": "piccollages",
+            "name": "PicCollages",
+            "url": "https://piccollages.com/",
+            "description": "Make photo collages and long images from templates, processed locally.",
+            "image": "/data/img/piccollages.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": ["photo", "templates", "design", "moodboard"]
+        },
+        {
+            "id": "artcraft-app-finder",
+            "name": "Creative App Finder",
+            "url": "https://artcraftguide.org/tools/creative-app-finder/",
+            "description": "Find the right creative app for a task based on your files and handoff needs.",
+            "image": "/data/img/artcraft-app-finder.jpg",
+            "pricing": "free",
+            "highlight": false,
+            "tags": ["resources", "search", "program", "design"]
         },
         {
             "id": "figma-razi-ascii-dither",

@@ -62,7 +62,22 @@
         "Missing Tool",
         "service",
         "built-in"]
+    },
+    {
+      "id": "gtservice-community",
+      "name": "Community",
+      "url": "/community/",
+      "description": "Discover feeds made by the community and add them with one click.",
+      "image": "/data/img/service/community.jpg",
+      "pricing": "free",
+      "highlight":true,
+      "tags": [
+        "gathered.tools",
+        "community",
+        "feeds",
+        "service",
+        "built-in"]
     }
-       
+
   ]
 }

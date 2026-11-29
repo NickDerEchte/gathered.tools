@@ -246,6 +246,7 @@
                     
                     <label class="generator-label">Tooldata Version</label>
                     <select id="tooldata-version" class="generator-input">
+                        <option value="v2.1" selected>v2.1 (Latest)</option>
                         <option value="v2">v2</option>
                     </select>
 
@@ -260,7 +261,18 @@
                     
                     <label class="generator-label">Feed Author URL</label>
                     <input type="url" id="feed-author-src" class="generator-input" value="https://your-website.com/">
-                    
+
+                    <div id="v2-1-fields">
+                        <label class="generator-label">Feed Description (v2.1+)</label>
+                        <textarea id="feed-description" class="generator-input" placeholder="Brief description of your feed...">A curated collection of tools.</textarea>
+                        
+                        <label class="generator-label">Feed Banner Image URL (v2.1+)</label>
+                        <input type="text" id="feed-banner" class="generator-input" value="" placeholder="https://example.com/banner.jpg">
+                        
+                        <label class="generator-label">Feed Info Link (v2.1+)</label>
+                        <input type="url" id="feed-info-link" class="generator-input" value="" placeholder="https://example.com/about">
+                    </div>
+
                     <label class="generator-label">Updated Date</label>
                     <input type="date" id="updated" class="generator-input" value="2026-04-25">
                 </div>
@@ -299,8 +311,11 @@
         "feed-icon": "www.example.com/icon.png",
         "feed-author": "Your Name",
         "feed-author-src": "https://your-website.com/",
+        "feed-description": "A curated collection of tools.",
+        "feed-banner": "",
+        "feed-info-link": "",
         "updated": new Date().toISOString().split('T')[0],
-        "tooldata-version": "v2",
+        "tooldata-version": "v2.1",
         "tools": [{
             id: "yourtool", name: "Your Tool", url: "https://yourtool.com", 
             description: "This is a description of your tool. It should not contain any HTML, just plain text.", 
@@ -327,12 +342,16 @@
     }
 
     function loadDataIntoForm(data) {
-        document.getElementById('tooldata-version').value = data["tooldata-version"] || "v2";
+        document.getElementById('tooldata-version').value = data["tooldata-version"] || "v2.1";
         document.getElementById('feed-name').value = data["feed-name"] || "";
         document.getElementById('feed-icon').value = data["feed-icon"] || "";
         document.getElementById('feed-author').value = data["feed-author"] || "";
         document.getElementById('feed-author-src').value = data["feed-author-src"] || "";
+        document.getElementById('feed-description').value = data["feed-description"] || "";
+        document.getElementById('feed-banner').value = data["feed-banner"] || "";
+        document.getElementById('feed-info-link').value = data["feed-info-link"] || "";
         document.getElementById('updated').value = data["updated"] || "";
+        updateVersionFieldVisibility();
 
         toolsData = (data.tools || []).map(t => ({
             id: t.id || "",
@@ -346,6 +365,14 @@
             _expanded: t._expanded !== false // default to true
         }));
         renderTools();
+    }
+
+    function updateVersionFieldVisibility() {
+        const version = document.getElementById('tooldata-version').value;
+        const fields = document.getElementById('v2-1-fields');
+        if (fields) {
+            fields.style.display = version === 'v2.1' ? 'block' : 'none';
+        }
     }
 
     function renderTools() {
@@ -488,6 +515,9 @@
             "feed-icon": document.getElementById('feed-icon').value,
             "feed-author": document.getElementById('feed-author').value,
             "feed-author-src": document.getElementById('feed-author-src').value,
+            "feed-description": document.getElementById('feed-description').value,
+            "feed-banner": document.getElementById('feed-banner').value,
+            "feed-info-link": document.getElementById('feed-info-link').value,
             "updated": document.getElementById('updated').value,
             "tooldata-version": document.getElementById('tooldata-version').value,
             "tools": toolsData.map(t => ({
@@ -549,8 +579,12 @@
         });
     }
 
-    ['tooldata-version', 'feed-name', 'feed-icon', 'feed-author', 'feed-author-src', 'updated'].forEach(id => {
+    ['tooldata-version', 'feed-name', 'feed-icon', 'feed-author', 'feed-author-src', 'feed-description', 'feed-banner', 'feed-info-link', 'updated'].forEach(id => {
         document.getElementById(id).addEventListener('input', updateJSON);
+    });
+    document.getElementById('tooldata-version').addEventListener('change', () => {
+        updateVersionFieldVisibility();
+        updateJSON();
     });
 
     // Toolbar logic

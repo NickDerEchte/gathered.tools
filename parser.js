@@ -8,6 +8,8 @@ let allLoadedTools = [];
 let activeFilter = null; // kept for compatibility (not used for tags now)
 let activeTags = []; // array of selected tags, most-recent-first
 let activePricing = null;
+let activeFeedUrl = null;
+let activeNameQuery = null; // tool-name search text (from the search field)
 let pendingFeedUrl = null;
 let pendingFeedMeta = null;
 
@@ -58,7 +60,7 @@ async function fetchAllFeeds(urls) {
 
             const data = await response.json();
 
-            if (data["tooldata-version"] === "v2" || data["tooldata-version"] === "v3") {
+            if (data["tooldata-version"] === "v2" || data["tooldata-version"] === "v2.1" || data["tooldata-version"] === "v3") {
                 // Attach _feedUrl to each tool for sorting later
                 const toolsWithFeed = data.tools.map(tool => ({ ...tool, _feedUrl: feedUrl }));
                 allTools = allTools.concat(toolsWithFeed);
@@ -68,7 +70,11 @@ async function fetchAllFeeds(urls) {
                     author: data["feed-author"],
                     authorSrc: data["feed-author-src"],
                     icon: data["feed-icon"] || 'data/fallback.jpg',
-                    updated: data["updated"] || 'Unknown'
+                    updated: data["updated"] || 'Unknown',
+                    version: data["tooldata-version"] || 'v2',
+                    description: data["feed-description"] || '',
+                    banner: data["feed-banner"] || '',
+                    infoLink: data["feed-info-link"] || ''
                 });
             }
         }
@@ -187,6 +193,28 @@ function setFilter(type, value) {
         return;
     }
 
+    if (type === 'name') {
+        const q = (value || '').trim();
+        activeNameQuery = q || null; // empty value clears the search
+        renderTools();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+        return;
+    }
+
+    if (type === 'feed') {
+        if (activeFeedUrl === value) activeFeedUrl = null;
+        else activeFeedUrl = value;
+        renderTools();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+        return;
+    }
+
     // fallback (preserve compatibility)
     activeFilter = {
         type,
@@ -202,6 +230,8 @@ function setFilter(type, value) {
 function clearFilter() {
     activeTags = [];
     activePricing = null;
+    activeFeedUrl = null;
+    activeNameQuery = null;
     activeFilter = null;
     renderTools();
 }
@@ -249,6 +279,25 @@ function renderPriceSelector() {
     }).join('');
 }
 
+function renderFeedSelector() {
+    const container = document.getElementById('feed-selector');
+    if (!container) return;
+
+    const visibleFeeds = loadedFeedsMetadata.filter(feed => feed.url !== serviceFeed);
+    if (visibleFeeds.length <= 1) {
+        container.innerHTML = '';
+        return;
+    }
+
+    container.innerHTML = visibleFeeds.map(feed => {
+        const selected = activeFeedUrl === feed.url ? 'selected' : '';
+        const safeUrl = feed.url.replace(/'/g, "\\'");
+        const icon = feed.icon || 'data/fallback.jpg';
+        const name = feed.name || 'Feed';
+        return `<button class="feed-selector-pill ${selected}" onclick="setFilter('feed', '${safeUrl}')"><img src="${icon}" class="feed-selector-pill-icon" alt="${name}"><span>${name}</span></button>`;
+    }).join('');
+}
+
 function getPricingCounts() {
     const counts = {};
     allLoadedTools.forEach(tool => {
@@ -278,6 +327,7 @@ function renderTools() {
 
     // Prepare filter container: price selector, tag selector on top, then active filter banner
     filterContainer.innerHTML = `
+    <div id="feed-selector" class="feed-selector" aria-hidden="false"></div>
     <div id="price-selector" class="price-selector" aria-hidden="false"></div>
     <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.2rem;">
       <span style="font-size:1.1rem;font-weight:600;opacity:.7;">Select a Tag</span>
@@ -286,55 +336,110 @@ function renderTools() {
     <div id="active-filter-banner" class="active-filter-banner"></div>
   `;
 
-    // Render tag selector (fills #tag-selector)
-    // Render price selector first, then tags
+    // Render feed selector, price selector, then tags
+    renderFeedSelector();
     renderPriceSelector();
     renderTagSelector();
 
-    // Wire up search autocomplete (tags)
+    // Wire up search autocomplete (tags + tool names)
     const searchInput = document.getElementById('tag-search');
     const suggestions = document.getElementById('tag-suggestions');
     if (searchInput && suggestions) {
+        const closeSuggestions = () => {
+            searchInput.value = '';
+            suggestions.classList.remove('show');
+            suggestions.innerHTML = '';
+        };
+        const addSuggestion = (label, count, onPick) => {
+            const row = document.createElement('div');
+            row.className = 'tag-suggestion';
+            row.setAttribute('role', 'option');
+            row.textContent = label;
+            if (count !== null) {
+                const c = document.createElement('span');
+                c.style.cssText = 'opacity:.6;margin-left:8px';
+                c.textContent = `(${count})`;
+                row.appendChild(c);
+            }
+            row._pick = onPick;
+            row.addEventListener('click', () => { onPick(); closeSuggestions(); });
+            suggestions.appendChild(row);
+        };
+        const addHeading = text => {
+            const h = document.createElement('div');
+            h.className = 'suggestion-heading';
+            h.textContent = text;
+            suggestions.appendChild(h);
+        };
+
         searchInput.oninput = function () {
             const q = this.value.trim().toLowerCase();
+            suggestions.innerHTML = '';
+            if (q.length === 0) {
+                suggestions.classList.remove('show');
+                return;
+            }
+
             const counts = getTagCounts();
             const tags = Object.keys(counts).filter(t => t.toLowerCase().includes(q));
             tags.sort((a, b) => counts[b] - counts[a]);
-            if (q.length === 0 || tags.length === 0) {
+
+            // Unique tool names that match; names starting with the query come first
+            const seen = new Set();
+            const tools = allLoadedTools.filter(tool => {
+                const name = (tool.name || '').toLowerCase();
+                if (!name.includes(q) || seen.has(name)) return false;
+                seen.add(name);
+                return true;
+            });
+            tools.sort((a, b) => {
+                const aStarts = a.name.toLowerCase().startsWith(q) ? 0 : 1;
+                const bStarts = b.name.toLowerCase().startsWith(q) ? 0 : 1;
+                return aStarts - bStarts || a.name.localeCompare(b.name);
+            });
+
+            if (tags.length === 0 && tools.length === 0) {
                 suggestions.classList.remove('show');
-                suggestions.innerHTML = '';
                 return;
             }
+
             suggestions.classList.add('show');
-            suggestions.innerHTML = tags.slice(0, 10).map(t => `<div class="tag-suggestion" role="option" data-tag="${t}">${t} <span style="opacity:.6;margin-left:8px">(${counts[t]})</span></div>`).join('');
-            // attach clicks
-            Array.from(suggestions.children).forEach(ch => ch.addEventListener('click', () => {
-                const tag = ch.getAttribute('data-tag');
-                setFilter('tag', tag);
-                searchInput.value = '';
-                suggestions.classList.remove('show');
-                suggestions.innerHTML = '';
-            }));
-        };
-        // keyboard: Enter selects first
-        searchInput.onkeydown = function (evt) {
-            if (evt.key === 'Enter') {
-                const first = suggestions.querySelector('[data-tag]');
-                if (first) {
-                    const tag = first.getAttribute('data-tag');
-                    setFilter('tag', tag);
-                    this.value = '';
-                    suggestions.classList.remove('show');
-                    suggestions.innerHTML = '';
-                    evt.preventDefault();
-                }
+            const showHeadings = tags.length > 0 && tools.length > 0;
+            if (tags.length) {
+                if (showHeadings) addHeading('Tags');
+                tags.slice(0, 6).forEach(t => addSuggestion(t, counts[t], () => setFilter('tag', t)));
             }
+            if (tools.length) {
+                if (showHeadings) addHeading('Tools');
+                tools.slice(0, 6).forEach(tool => addSuggestion(tool.name, null, () => setFilter('name', tool.name)));
+            }
+        };
+        // keyboard: Enter selects the first suggestion, or searches tool names for the typed text
+        searchInput.onkeydown = function (evt) {
+            if (evt.key !== 'Enter') return;
+            const first = suggestions.querySelector('.tag-suggestion');
+            const typed = this.value.trim();
+            if (first && first._pick) first._pick();
+            else if (typed) setFilter('name', typed);
+            else return;
+            closeSuggestions();
+            evt.preventDefault();
         };
     }
 
     // Active Filter Banner
     const activeBanner = document.getElementById('active-filter-banner');
-    if (activeFilter) {
+    if (activeNameQuery) {
+        activeBanner.innerHTML = '';
+        const btn = document.createElement('button');
+        btn.className = 'clear-filter-btn';
+        btn.onclick = () => setFilter('name', '');
+        btn.append('✕ Clear search: ');
+        const strong = document.createElement('strong');
+        strong.textContent = `"${activeNameQuery}"`;
+        btn.appendChild(strong);
+        activeBanner.appendChild(btn);
+    } else if (activeFilter) {
         const prefix = activeFilter.type === 'pricing' ? 'Price: ' : 'Tag: ';
         activeBanner.innerHTML = `<button class="clear-filter-btn" onclick="clearFilter()">✕ Clear Filter: <strong>${prefix}${activeFilter.value}</strong></button>`;
     } else {
@@ -343,6 +448,10 @@ function renderTools() {
 
     // 2. Filter the tools
     let toolsToRender = [...allLoadedTools]; // Copy array
+
+    if (activeFeedUrl) {
+        toolsToRender = toolsToRender.filter(tool => tool._feedUrl === activeFeedUrl);
+    }
 
     // Apply active tag filters (multiple) and pricing (if set)
     if (activeTags && activeTags.length > 0) {
@@ -354,6 +463,11 @@ function renderTools() {
 
     if (activePricing) {
         toolsToRender = toolsToRender.filter(tool => tool.pricing && tool.pricing.toLowerCase() === activePricing.toLowerCase());
+    }
+
+    if (activeNameQuery) {
+        const q = activeNameQuery.toLowerCase();
+        toolsToRender = toolsToRender.filter(tool => (tool.name || '').toLowerCase().includes(q));
     }
 
     if ((!activeTags || activeTags.length === 0) && !activePricing) {
@@ -430,6 +544,8 @@ function renderSettingsList() {
             `<a href="${feed.authorSrc}" target="_blank">${feed.author}</a>` :
             feed.author;
 
+        const versionChip = (feed.version === 'v2' || feed.version === 'v2.1') ? `<span class="version-chip">${feed.version}</span>` : '';
+
         // Prevent removal of service.json feed
         let removeBtnHtml = '';
         if (feed.url !== serviceFeed) {
@@ -440,7 +556,7 @@ function renderSettingsList() {
       <div class="feed-left">
         <img src="${feed.icon}" class="feed-icon" alt="Feed Icon" onerror="this.src='https://gathered.tools/icon.png'">
         <div class="feed-info">
-          <strong>${feed.name}</strong>
+          <strong>${feed.name} ${versionChip}</strong>
           <span class="feed-meta">by ${authorHtml} &bull; Updated ${feed.updated}</span>
         </div>
       </div>
@@ -471,11 +587,11 @@ async function addNewFeed() {
     const url = normalizeFeedUrl(input.value.trim());
 
     if (!url) return alert("Please enter a URL");
-    if (activeFeedUrls.includes(url)) return alert("Feed already active!");
+    if (isFeedActive(url)) return alert("Feed already active!");
 
     try {
         const data = await fetchFeedData(url);
-        if (data["tooldata-version"] !== "v2" && data["tooldata-version"] !== "v3") throw new Error("Not a v2 or v3 feed");
+        if (data["tooldata-version"] !== "v2" && data["tooldata-version"] !== "v2.1" && data["tooldata-version"] !== "v3") throw new Error("Not a v2, v2.1, or v3 feed");
 
         activeFeedUrls.push(url);
         localStorage.setItem('gathered_feeds_v2', JSON.stringify(activeFeedUrls));
@@ -487,6 +603,22 @@ async function addNewFeed() {
         console.error('Feed add failed:', err);
         alert("Invalid feed! Make sure it is a valid tool data v2 JSON URL and accessible from your browser.");
     }
+}
+
+// Same feed on gathered.tools and on a local/dev copy: compare by path, so
+// "/data/x.json" and "https://gathered.tools/data/x.json" count as one feed.
+function feedKey(feedUrl) {
+    try {
+        const u = new URL(feedUrl, window.location.origin);
+        return (u.hostname === 'gathered.tools' || u.origin === window.location.origin) ? u.pathname : u.href;
+    } catch (e) {
+        return feedUrl;
+    }
+}
+
+function isFeedActive(feedUrl) {
+    const key = feedKey(feedUrl);
+    return activeFeedUrls.some(url => feedKey(url) === key);
 }
 
 function normalizeFeedUrl(feedUrl) {
@@ -509,15 +641,48 @@ function clearAddFeedQueryParam() {
 function showAddFeedConfirmation(meta) {
     const modal = document.getElementById('add-feed-confirmation');
     if (!modal) return;
+    const modalContent = modal.querySelector('.add-feed-confirmation-content');
 
+    // Set banner and background
+    const bannerContainer = document.getElementById('confirm-feed-banner-container');
+    const bannerEl = document.getElementById('confirm-feed-banner');
+    if (meta.banner) {
+        bannerEl.src = meta.banner;
+        bannerEl.style.display = 'block';
+        bannerContainer.style.display = 'block';
+        if (modalContent) modalContent.classList.add('has-banner');
+    } else {
+        bannerEl.style.display = 'none';
+        bannerContainer.style.display = 'none';
+        if (modalContent) modalContent.classList.remove('has-banner');
+    }
+
+    // Set icon and basic info
     document.getElementById('confirm-feed-icon').src = meta.icon || 'data/fallback.jpg';
     document.getElementById('confirm-feed-name').textContent = meta.name || 'Unknown Feed';
+    
+    // Set author with link
     const authorEl = document.getElementById('confirm-feed-author');
     authorEl.textContent = meta.author || 'Unknown author';
     authorEl.href = meta.authorSrc || '#';
-    document.getElementById('confirm-feed-url').textContent = meta.url;
-    document.getElementById('confirm-feed-url').href = meta.url;
-    document.getElementById('confirm-feed-version').textContent = `Format: ${meta.version || 'unknown'}`;
+    
+    // Set description
+    const descEl = document.getElementById('confirm-feed-description');
+    if (meta.description) {
+        descEl.textContent = meta.description;
+        descEl.style.display = 'block';
+    } else {
+        descEl.style.display = 'none';
+    }
+    
+    // Set learn more link
+    const infoEl = document.getElementById('confirm-feed-info-link');
+    if (meta.infoLink) {
+        infoEl.href = meta.infoLink;
+        infoEl.parentElement.style.display = 'flex';
+    } else {
+        infoEl.parentElement.style.display = 'none';
+    }
 
     modal.classList.add('show');
     document.body.style.overflow = 'hidden';
@@ -547,7 +712,7 @@ async function handleAddFeedQuery() {
     if (!rawFeedUrl) return;
 
     const feedUrl = normalizeFeedUrl(rawFeedUrl);
-    if (activeFeedUrls.includes(feedUrl)) {
+    if (isFeedActive(feedUrl)) {
         alert('This feed is already active.');
         clearAddFeedQueryParam();
         return;
@@ -555,7 +720,7 @@ async function handleAddFeedQuery() {
 
     try {
         const data = await fetchFeedData(feedUrl);
-        if (data["tooldata-version"] !== "v2" && data["tooldata-version"] !== "v3") throw new Error('Not a v2 or v3 feed');
+        if (data["tooldata-version"] !== "v2" && data["tooldata-version"] !== "v2.1" && data["tooldata-version"] !== "v3") throw new Error('Not a v2, v2.1, or v3 feed');
 
         pendingFeedUrl = feedUrl;
         pendingFeedMeta = {
@@ -564,12 +729,15 @@ async function handleAddFeedQuery() {
             name: data['feed-name'] || 'Unknown Feed',
             author: data['feed-author'] || 'Unknown author',
             authorSrc: data['feed-author-src'] || '#',
-            version: data['tooldata-version']
+            version: data['tooldata-version'],
+            description: data['feed-description'] || '',
+            banner: data['feed-banner'] || '',
+            infoLink: data['feed-info-link'] || ''
         };
         showAddFeedConfirmation(pendingFeedMeta);
     } catch (err) {
         console.error('Feed preview failed:', err);
-        alert('Unable to preview this feed. Please check the URL and make sure it is a valid v2/v3 feed.');
+        alert('Unable to preview this feed. Please check the URL and make sure it is a valid v2, v2.1, or v3 feed.');
         clearAddFeedQueryParam();
     }
 }
